@@ -72,6 +72,11 @@ pygmentsUseClasses = true
     url = '/posts/'
     weight = 10
   [[menu.main]]
+    identifier = 'lo-trinh-doc'
+    name = 'Lộ trình đọc'
+    url = '/lo-trinh-doc/'
+    weight = 15
+  [[menu.main]]
     identifier = 'archives'
     name = 'Lưu trữ'
     url = '/archives/'
