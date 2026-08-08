@@ -50,7 +50,7 @@ Thay vì để AI tự tung tự tác, **Graph Engineering** vạch ra các ranh
 
 > 💡 Về bản chất, Graph Engineering là nghệ thuật kiến trúc hóa một hệ thống tác tử, thông qua việc thiết kế tinh vi các điểm nút, hệ thống ranh giới phụ thuộc, cơ chế dịch chuyển trạng thái, các luồng thực thi, chốt kiểm định, lộ trình phục hồi và các ranh giới kiểm soát.
 ![Graph Engineering](/images/graph-engineering/graph-engineering-diagram.png)
-*Graph Engineering là nghệ thuật kiến trúc hóa một hệ thống Agent* 
+*Graph Engineering là nghệ thuật kiến trúc hóa một hệ thống Agent*
 ---
 
 ## Các thành phần của Graph Engineering
