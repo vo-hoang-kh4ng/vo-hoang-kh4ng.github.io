@@ -25,7 +25,7 @@ Nghe thì có vẻ giật gân, nhưng anh em khoan hãy đập bỏ code cũ. T
 
 Khi giao cho agent mấy task phức tạp, nó rất dễ bị "ngáo": kẹt trong những vòng lặp vô tận, tự nhiên bỏ qua các logic nghiệp vụ quan trọng, hoặc cứ gọi tool liên tục đến mức làm tràn luôn cả context window.
 
-Cách diễn giải chính xác và hữu ích nhất không phải là "loop engineering is dead", mà là: khi một vòng lặp đơn lẻ không còn đủ, thứ chúng ta thu được là một **graph** — và graph *chứa* các ;loop bên trong nó. Graph engineering là cái tên tháng 8/2026 này cho việc thiết kế agent như một **hệ thống nhiều-thành-phần có trạng thái (stateful composite workflow)**: nhiều nhánh song song, bộ kiểm chứng, điểm bàn giao, trạng thái chia sẻ, và điều kiện dừng — thay vì nhồi mọi thứ vào trong một context chat duy nhất.
+Cách diễn giải chính xác và hữu ích nhất không phải là "loop engineering is dead", mà là: khi một vòng lặp đơn lẻ không còn đủ, thứ chúng ta thu được là một **graph** — và graph *chứa* các loop bên trong nó. Graph engineering là cái tên tháng 8/2026 này cho việc thiết kế agent như một **hệ thống nhiều-thành-phần có trạng thái (stateful composite workflow)**: nhiều nhánh song song, bộ kiểm chứng, điểm bàn giao, trạng thái chia sẻ, và điều kiện dừng — thay vì nhồi mọi thứ vào trong một context chat duy nhất.
 
 
 
@@ -94,7 +94,7 @@ Về mặt dữ liệu, thay vì nhồi nhét mọi thứ vào một khung chat 
 ### 4. State Reducers (Cơ chế tổng hợp trạng thái)
 
 Trong các kiến trúc rẽ nhánh song song (fan-out), khi nhiều tác tử (ví dụ: ba tác tử nghiên cứu độc lập) cùng lúc trả về kết quả và cập nhật chung vào một trường dữ liệu, nguy cơ ghi đè (overwrite) hoặc thất thoát dữ liệu là cực kỳ lớn.
-Đây là lúc hệ thống cần đến **Reducer** (Bộ tổng hợp/giảm). Reducer đóng vai trò như một "trọng tài" tại điểm hội tụ (fan-in), tự động áp dụng các quy tắc hợp nhất dữ liệu — như nối danh sách , gộp từ điển , hoặc giải quyết xung đột — để đảm bảo trạng thái hệ thống được cập nhật an toàn và toàn vẹn.
+Đây là lúc hệ thống cần đến **Reducer** (Bộ tổng hợp/giảm). Reducer đóng vai trò như một "trọng tài" tại điểm hội tụ (fan-in), tự động áp dụng các quy tắc hợp nhất dữ liệu — như nối danh sách, gộp từ điển, hoặc giải quyết xung đột — để đảm bảo trạng thái hệ thống được cập nhật an toàn và toàn vẹn.
 
 ### 5. Checkpoints (Điểm lưu trạng thái)
 
@@ -165,7 +165,7 @@ Lợi ích cốt lõi của pattern này là cho phép bạn **khớp chi phí v
 
 **Ví dụ thực tế:**
 
-- **Xử lý Ticket Hỗ trợ (Support Graph):** Một đồ thị phân loại ticket có thể gửi các yêu cầu đơn giản (đổi mật khẩu, hỏi giờ làm việc) đến một mô hình nhỏ để tiết kiệm token và tăng tốc độ phản hồi. Ngược lại, các vấn đề mơ hồ và phức tạp sẽ được định tuyến tới mô hình lớn (như GPT-4o hay Claude 3.5 Sonnet) với khả năng suy luận mạnh mẽ hơn.
+- **Xử lý Ticket Hỗ trợ (Support Graph):** Một đồ thị phân loại ticket có thể gửi các yêu cầu đơn giản (đổi mật khẩu, hỏi giờ làm việc) đến một mô hình nhỏ để tiết kiệm token và tăng tốc độ phản hồi. Ngược lại, các vấn đề mơ hồ và phức tạp sẽ được định tuyến tới mô hình lớn (như GPT-5 hay Claude Sonnet 5) với khả năng suy luận mạnh mẽ hơn.
 - **Đánh giá Mã nguồn (Code Review):** Khi đánh giá một Pull Request (PR), hệ thống có thể định tuyến dựa trên "bán kính ảnh hưởng" (blast radius). Các lỗi typo hoặc cập nhật document đi vào nhánh giá rẻ; các thay đổi liên quan đến module xác thực (auth), thanh toán (payments) hay di chuyển dữ liệu (migrations) sẽ đi vào nhánh đắt tiền hơn — sử dụng nhiều công cụ kiểm chứng hơn và bắt buộc có cổng chờ con người phê duyệt (human approval) trước khi merge.
 
 #### Tiêu chí áp dụng
@@ -282,7 +282,7 @@ Retrieval-Augmented Generation (RAG) truyền thống dựa trên tìm kiếm ve
 
 **GraphRAG** giải quyết vấn đề này bằng cách sử dụng LLM để trích xuất các thực thể và mối quan hệ, từ đó xây dựng một đồ thị tri thức phân cấp (hierarchical knowledge graph). Hai kỹ thuật tối ưu hóa đang đưa GraphRAG lên tầm cao mới:
 
-- **Dynamic Community Selection:** Dùng một LLM nhỏ (như GPT-4o-mini) để chấm điểm và cắt tỉa (prune) các nhánh không liên quan ngay từ sớm — **giảm trung bình 77% chi phí token** mà vẫn giữ nguyên chất lượng câu trả lời.
+- **Dynamic Community Selection:** Dùng một LLM nhỏ (như GPT-5 mini) để chấm điểm và cắt tỉa (prune) các nhánh không liên quan ngay từ sớm — **giảm trung bình 77% chi phí token** mà vẫn giữ nguyên chất lượng câu trả lời.
 - **GraphRAG-FI (Filtering & Integration):** Áp dụng bộ lọc hai giai đoạn và tích hợp dựa trên phân phối xác suất (logits) để cân bằng giữa tri thức bên ngoài và khả năng tự suy luận của mô hình.
 
 ### Graph Transformers: Cách Mạng Hóa Khả Năng Hiểu Đồ Thị
