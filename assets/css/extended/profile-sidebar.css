@@ -1,0 +1,112 @@
+:root {
+    --profile-sidebar-width: 260px;
+}
+
+.profile-sidebar {
+    box-sizing: border-box;
+    background: var(--theme);
+    border-bottom: 1px solid var(--border);
+    padding: 24px var(--gap);
+}
+
+.profile-sidebar-inner {
+    max-width: var(--main-width);
+    margin: 0 auto;
+}
+
+.profile-name {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.profile-title {
+    margin-top: 4px;
+    font-size: 15px;
+    color: var(--primary);
+}
+
+.profile-affiliation {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--secondary);
+}
+
+.profile-location {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--secondary);
+}
+
+.profile-links {
+    display: flex;
+    gap: 4px;
+    margin-top: 12px;
+    margin-inline-start: -10px;
+}
+
+.profile-links a {
+    display: inline-flex;
+    padding: 8px;
+    color: var(--primary);
+}
+
+.profile-links a svg {
+    height: 22px;
+    width: 22px;
+}
+
+.fanpage-cta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--entry);
+    color: var(--secondary);
+    font-size: 15px;
+}
+
+.fanpage-cta svg {
+    flex-shrink: 0;
+    color: #1877f2;
+}
+
+.fanpage-cta a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+@media (min-width: 1300px) {
+    .profile-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: var(--profile-sidebar-width);
+        height: 100vh;
+        overflow-y: auto;
+        border-bottom: none;
+        border-right: 1px solid var(--border);
+        padding: 32px 24px;
+    }
+
+    .profile-sidebar-inner {
+        max-width: none;
+        margin: 0;
+    }
+
+    .profile-links {
+        margin-inline-start: -8px;
+    }
+
+    .site-content {
+        margin-left: var(--profile-sidebar-width);
+    }
+}

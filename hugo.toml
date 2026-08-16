@@ -53,6 +53,29 @@ pygmentsUseClasses = true
     Title = 'Chào mừng đến với blog của Kh4ng 👋'
     Content = 'Đây là nơi mình ghi lại những gì học được về lập trình, công nghệ và một vài suy nghĩ cá nhân trên đường đi.'
 
+  [params.profile]
+    name = 'Hoang-Khang Vo'
+    title = 'MSc in Data Science'
+    location = 'Ho Chi Minh city, Vietnam'
+
+    [[params.profile.links]]
+      name = 'email'
+      url = 'mailto:vohoangkh4ng@gmail.com'
+
+    [[params.profile.links]]
+      name = 'facebook'
+      title = 'facebook cá nhân'
+      url = 'https://www.facebook.com/vo.hoang.khang11/'
+
+    [[params.profile.links]]
+      name = 'facebook'
+      title = 'fanpage'
+      url = 'https://www.facebook.com/profile.php?id=100075815059691'
+
+    [[params.profile.links]]
+      name = 'github'
+      url = 'https://github.com/vo-hoang-kh4ng'
+
   [[params.socialIcons]]
     name = 'github'
     url = 'https://github.com/vo-hoang-kh4ng'
@@ -101,6 +124,14 @@ pygmentsUseClasses = true
   home = ['HTML', 'RSS', 'JSON']
 
 [markup]
+  [markup.goldmark]
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block = [['\[', '\]'], ['$$', '$$']]
+          inline = [['\(', '\)'], ['$', '$']]
+
   [markup.highlight]
     noClasses = false
     codeFences = true
