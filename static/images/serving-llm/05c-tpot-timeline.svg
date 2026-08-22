@@ -1,0 +1,34 @@
+<svg viewBox="0 0 900 200" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="900" height="200" fill="#ffffff"/>
+  <text x="20" y="30" font-size="15" font-weight="700" fill="#0f172a">TPOT — thời gian giữa hai token liên tiếp trong decode</text>
+
+  <defs>
+    <marker id="arrow3" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#3b82f6"/>
+    </marker>
+  </defs>
+
+  <!-- Token boxes -->
+  <rect x="40" y="80" width="90" height="44" rx="8" fill="#3b82f6"/>
+  <text x="85" y="107" font-size="13" fill="#ffffff" text-anchor="middle">Token 1</text>
+
+  <line x1="130" y1="102" x2="255" y2="102" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow3)"/>
+  <text x="192" y="92" font-size="12" fill="#1e40af" text-anchor="middle" font-weight="600">30ms</text>
+
+  <rect x="260" y="80" width="90" height="44" rx="8" fill="#3b82f6"/>
+  <text x="305" y="107" font-size="13" fill="#ffffff" text-anchor="middle">Token 2</text>
+
+  <line x1="350" y1="102" x2="475" y2="102" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow3)"/>
+  <text x="412" y="92" font-size="12" fill="#1e40af" text-anchor="middle" font-weight="600">32ms</text>
+
+  <rect x="480" y="80" width="90" height="44" rx="8" fill="#3b82f6"/>
+  <text x="525" y="107" font-size="13" fill="#ffffff" text-anchor="middle">Token 3</text>
+
+  <line x1="570" y1="102" x2="695" y2="102" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow3)"/>
+  <text x="632" y="92" font-size="12" fill="#1e40af" text-anchor="middle" font-weight="600">29ms</text>
+
+  <rect x="700" y="80" width="90" height="44" rx="8" fill="#3b82f6"/>
+  <text x="745" y="107" font-size="13" fill="#ffffff" text-anchor="middle">Token 4</text>
+
+  <text x="20" y="165" font-size="12" fill="#64748b">Mỗi khoảng thời gian này (~30ms) chính là TPOT — thời gian trung bình để sinh một token trong giai đoạn decode.</text>
+</svg>

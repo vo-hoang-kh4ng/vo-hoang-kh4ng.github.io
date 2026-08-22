@@ -1,0 +1,28 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="900" height="300" fill="#ffffff"/>
+  <text x="20" y="30" font-size="15" font-weight="700" fill="#0f172a">Streaming — client nhận từng token ngay khi vừa sinh ra</text>
+
+  <!-- 4 chat bubbles growing -->
+  <rect x="40" y="55" width="180" height="40" rx="10" fill="#3b82f6"/>
+  <text x="130" y="80" font-size="13" fill="#ffffff" text-anchor="middle">Hello</text>
+  <text x="230" y="80" font-size="11" fill="#94a3b8">← token 1 vừa sinh, gửi ngay</text>
+
+  <rect x="40" y="105" width="220" height="40" rx="10" fill="#3b82f6"/>
+  <text x="150" y="130" font-size="13" fill="#ffffff" text-anchor="middle">Hello world</text>
+  <text x="270" y="130" font-size="11" fill="#94a3b8">← token 2 nối thêm vào</text>
+
+  <rect x="40" y="155" width="270" height="40" rx="10" fill="#3b82f6"/>
+  <text x="175" y="180" font-size="13" fill="#ffffff" text-anchor="middle">Hello world, this</text>
+  <text x="320" y="180" font-size="11" fill="#94a3b8">← token 3 nối thêm vào</text>
+
+  <rect x="40" y="205" width="320" height="40" rx="10" fill="#3b82f6"/>
+  <text x="200" y="230" font-size="13" fill="#ffffff" text-anchor="middle">Hello world, this is</text>
+  <text x="370" y="230" font-size="11" fill="#94a3b8">← token 4 nối thêm vào</text>
+
+  <!-- downward arrow chain -->
+  <line x1="60" y1="95" x2="60" y2="105" stroke="#cbd5e1" stroke-width="2"/>
+  <line x1="60" y1="145" x2="60" y2="155" stroke="#cbd5e1" stroke-width="2"/>
+  <line x1="60" y1="195" x2="60" y2="205" stroke="#cbd5e1" stroke-width="2"/>
+
+  <text x="40" y="270" font-size="12" fill="#166534">Người dùng thấy chữ "hiện dần" trên màn hình — không phải chờ model sinh xong toàn bộ câu trả lời rồi mới hiện một lần.</text>
+</svg>

@@ -18,3 +18,4 @@ Trang này gom các bài viết theo chủ đề, để dễ đọc theo mạch 
 1. [Conjecture Machines: AI agent và nút thắt kiểm chứng mới trong khoa học](/posts/conjecture-machines-ai-agents-va-nut-that-kiem-chung-trong-khoa-hoc/)
 2. [Graph Engineering: Kiến trúc đồ thị cho hệ thống AI Agent thế hệ mới](/posts/graph-engineering/)
 3. [Fine-tuning LLM: Từ Prompt, RAG đến LoRA, QLoRA và DoRA](/posts/fine-tuning-llm/)
+4. [Serving LLM: Vì sao chạy production khó hơn demo rất nhiều](/posts/serving-llm/)
