@@ -14,6 +14,12 @@
             <span>{{ . }}</span>
         </div>
         {{- end }}
+        {{- with .availability }}
+        <a class="profile-availability" href="{{ "lam-viec-cung-minh/" | relURL }}">
+            <span class="profile-availability-dot"></span>
+            <span>{{ . }}</span>
+        </a>
+        {{- end }}
         {{- with .links }}
         <div class="profile-links">
             {{- range . }}

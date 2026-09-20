@@ -57,6 +57,7 @@ pygmentsUseClasses = true
     name = 'Hoang-Khang Vo'
     title = 'MSc in Data Science'
     location = 'Ho Chi Minh city, Vietnam'
+    availability = 'Nhận dự án AI & Data'
 
     [[params.profile.links]]
       name = 'email'
@@ -114,6 +115,11 @@ pygmentsUseClasses = true
     name = 'Tags'
     url = '/tags/'
     weight = 40
+  [[menu.main]]
+    identifier = 'lam-viec-cung-minh'
+    name = 'Hợp tác'
+    url = '/lam-viec-cung-minh/'
+    weight = 45
   [[menu.main]]
     identifier = 'about'
     name = 'Giới thiệu'
