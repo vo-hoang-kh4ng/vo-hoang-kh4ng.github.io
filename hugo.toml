@@ -58,6 +58,12 @@ pygmentsUseClasses = true
     title = 'MSc in Data Science'
     location = 'Ho Chi Minh city, Vietnam'
     availability = 'Nhận dự án AI & Data'
+    initials = 'HK'
+    # avatar = 'images/avatar.jpg'   # bỏ comment khi có ảnh chân dung (đặt file vào static/images/)
+    tagline = 'Đưa AI vào việc thật cho doanh nghiệp. Kèm sinh viên, học viên hoàn thành môn học và luận văn.'
+    email = 'vohoangkh4ng@gmail.com'
+    skills = ['LLM', 'RAG', 'Fine-tuning', 'Machine Learning', 'Data Analysis']
+    # stats = [{ value = '20+', label = 'khách hàng' }]   # chỉ điền số thật
 
     [[params.profile.links]]
       name = 'email'

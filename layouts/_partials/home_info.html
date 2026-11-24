@@ -1,0 +1,234 @@
+{{- /* Trang chủ portfolio. Nội dung lấy từ data/portfolio.yaml và data/timeline.yaml */ -}}
+{{- $p := hugo.Data.portfolio }}
+{{- $tl := hugo.Data.timeline }}
+{{- $postCount := len (where site.RegularPages "Section" "posts") }}
+
+<div class="pf">
+
+{{- with $p.hero }}
+<section class="pf-hero">
+    <div class="pf-aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="pf-hero-grid">
+        <div class="pf-hero-text">
+            {{- with .eyebrow }}
+            <p class="pf-eyebrow" data-reveal><span class="pf-live-dot" aria-hidden="true"></span>{{ . }}</p>
+            {{- end }}
+            <h1 class="pf-hero-title" data-reveal>{{ .title }}</h1>
+            {{- with .rotate }}
+            <p class="pf-rotate" data-reveal>
+                <span>{{ $p.hero.rotate_prefix }}</span>
+                <span class="pf-rotate-word" data-rotate='{{ jsonify . }}' aria-live="polite">{{ index . 0 }}</span>
+            </p>
+            {{- end }}
+            {{- with .subtitle }}<p class="pf-hero-sub" data-reveal>{{ . }}</p>{{ end }}
+            <div class="pf-actions" data-reveal>
+                {{- with .primary }}
+                <a class="pf-btn pf-btn-primary" href="{{ .url | relURL }}">
+                    <span>{{ .label }}</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+                {{- end }}
+                {{- with .secondary }}<a class="pf-btn" href="{{ .url | relURL }}">{{ .label }}</a>{{ end }}
+            </div>
+        </div>
+
+        {{- with .chat }}
+        <div class="pf-chat" data-reveal data-chat='{{ jsonify . }}' role="img" aria-label="Minh hoạ: các tình huống khách hàng thường hỏi và cách mình tiếp cận">
+            <div class="pf-chat-bar">
+                <span class="pf-chat-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="pf-chat-title">{{ $p.hero.chat_title | default "Tình huống thường gặp" }}</span>
+            </div>
+            <div class="pf-chat-body" data-chat-body>
+                {{- $first := index . 0 }}
+                <div class="pf-msg pf-msg-user"><p>{{ $first.ask }}</p></div>
+                <div class="pf-msg pf-msg-ai">
+                    <span class="pf-avatar" aria-hidden="true">K</span>
+                    <p>{{ $first.answer }}</p>
+                </div>
+            </div>
+        </div>
+        {{- end }}
+    </div>
+</section>
+{{- end }}
+
+{{- with $p.facts }}
+<section class="pf-facts" data-reveal-group>
+    {{- range . }}
+    {{- $val := .value }}
+    {{- if eq .value "auto: posts" }}{{ $val = string $postCount }}{{ end }}
+    <div class="pf-fact" data-reveal>
+        <div class="pf-fact-value"{{ if findRE `^\d+$` $val }} data-count="{{ $val }}"{{ end }}>{{ $val }}</div>
+        <div class="pf-fact-label">{{ .label }}</div>
+    </div>
+    {{- end }}
+</section>
+{{- end }}
+
+{{- with $p.services }}
+<section class="pf-section" id="dich-vu">
+    <p class="pf-kicker" data-reveal>Dịch vụ</p>
+    <h2 class="pf-h2" data-reveal>Mình có thể giúp gì</h2>
+    <div class="pf-services" data-reveal-group>
+        {{- range . }}
+        <div class="pf-service pf-spot" data-reveal>
+            <h3 class="pf-service-head">
+                <span class="pf-icon" aria-hidden="true">
+                {{- if eq .icon "cap" }}
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+                {{- else }}
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+                {{- end }}
+                </span>
+                <span>{{ .audience }}</span>
+            </h3>
+            <ul class="pf-service-list">
+                {{- range .items }}
+                <li>
+                    <svg class="pf-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span><strong>{{ .title }}.</strong> {{ .text }}</span>
+                </li>
+                {{- end }}
+            </ul>
+            {{- with .note }}<p class="pf-note">{{ . }}</p>{{ end }}
+            {{- with .cta }}<a class="pf-link" href="{{ .url | relURL }}">{{ .label }} <span aria-hidden="true">→</span></a>{{ end }}
+        </div>
+        {{- end }}
+    </div>
+</section>
+{{- end }}
+
+{{- with $tl }}
+<section class="pf-section" id="lich-mon-hoc">
+    <p class="pf-kicker" data-reveal>Lịch 12 tháng</p>
+    <h2 class="pf-h2" data-reveal>{{ .title | default "Lịch môn học" }}</h2>
+    {{- with .subtitle }}<p class="pf-lead" data-reveal>{{ . }}</p>{{ end }}
+    <ol class="pf-timeline" data-pf-timeline data-reveal-group>
+        {{- range .months }}
+        {{- $courses := .courses | default slice }}
+        <li class="pf-month{{ if not $courses }} is-empty{{ end }}" data-month="{{ .month }}" data-reveal>
+            <div class="pf-month-head">
+                <span class="pf-month-dot" aria-hidden="true"></span>
+                <span class="pf-month-name">Tháng {{ .month }}</span>
+                <span class="pf-month-now">Đang diễn ra</span>
+            </div>
+            {{- if $courses }}
+            <ul class="pf-courses">
+                {{- range $courses }}
+                <li class="pf-course">
+                    <span class="pf-course-name">{{ .mon }}</span>
+                    <span class="pf-course-meta">
+                        <span class="pf-tag">{{ .truong }}</span>
+                        {{- with .he }}<span class="pf-tag pf-tag-soft">{{ . }}</span>{{ end }}
+                        {{- with .ghi_chu }}<span class="pf-course-note">{{ . }}</span>{{ end }}
+                    </span>
+                </li>
+                {{- end }}
+            </ul>
+            {{- else }}
+            <p class="pf-month-empty">Chưa có lịch</p>
+            {{- end }}
+        </li>
+        {{- end }}
+    </ol>
+</section>
+{{- end }}
+
+{{- with $p.projects }}
+<section class="pf-section" id="du-an">
+    <p class="pf-kicker" data-reveal>Dự án</p>
+    <h2 class="pf-h2" data-reveal>Dự án tiêu biểu</h2>
+    <div class="pf-projects" data-reveal-group>
+        {{- range . }}
+        <article class="pf-project pf-spot" data-reveal>
+            <h3>{{ if .url }}<a href="{{ .url | relURL }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+            {{- with .client }}<p class="pf-project-client">{{ . }}</p>{{ end }}
+            {{- with .problem }}<p><strong>Vấn đề:</strong> {{ . }}</p>{{ end }}
+            {{- with .result }}<p><strong>Kết quả:</strong> {{ . }}</p>{{ end }}
+            {{- with .tags }}<div class="pf-tags">{{ range . }}<span class="pf-tag pf-tag-soft">{{ . }}</span>{{ end }}</div>{{ end }}
+        </article>
+        {{- end }}
+    </div>
+</section>
+{{- end }}
+
+{{- with $p.testimonials }}
+<section class="pf-section" id="nhan-xet">
+    <p class="pf-kicker" data-reveal>Nhận xét</p>
+    <h2 class="pf-h2" data-reveal>Mọi người nói gì</h2>
+    <div class="pf-marquee" data-reveal>
+        <div class="pf-marquee-track">
+            {{- range . }}
+            <figure class="pf-quote">
+                <blockquote>{{ .quote }}</blockquote>
+                <figcaption><span class="pf-quote-avatar" aria-hidden="true">{{ substr .name 0 1 }}</span><strong>{{ .name }}</strong>{{ with .role }} · {{ . }}{{ end }}</figcaption>
+            </figure>
+            {{- end }}
+            {{- /* bản sao để chạy vòng liền mạch; ẩn với trình đọc màn hình */}}
+            {{- range . }}
+            <figure class="pf-quote pf-quote-clone" aria-hidden="true">
+                <blockquote>{{ .quote }}</blockquote>
+                <figcaption><span class="pf-quote-avatar">{{ substr .name 0 1 }}</span><strong>{{ .name }}</strong>{{ with .role }} · {{ . }}{{ end }}</figcaption>
+            </figure>
+            {{- end }}
+        </div>
+    </div>
+    {{- with $p.testimonial_images }}
+    <div class="pf-shots" data-reveal-group>
+        {{- range . }}
+        <a class="pf-shot" href="{{ .src | relURL }}" target="_blank" rel="noopener" data-reveal>
+            <span class="pf-shot-bar" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg>
+                Bình luận gốc
+                <svg class="pf-shot-zoom" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+            </span>
+            <img src="{{ .src | relURL }}" alt="{{ .alt }}" width="{{ .width }}" height="{{ .height }}" loading="lazy" decoding="async">
+        </a>
+        {{- end }}
+    </div>
+    {{- end }}
+    {{- with $p.testimonials_source }}
+    <p class="pf-source" data-reveal>
+        {{ .text }}
+        {{- with .url }} <a href="{{ . }}" target="_blank" rel="noopener">Xem bài gốc →</a>{{ end }}
+    </p>
+    {{- end }}
+</section>
+{{- end }}
+
+{{- with $p.process }}
+<section class="pf-section" id="quy-trinh">
+    <p class="pf-kicker" data-reveal>Quy trình</p>
+    <h2 class="pf-h2" data-reveal>Cách mình làm việc</h2>
+    <ol class="pf-steps" data-reveal-group>
+        {{- range . }}
+        <li data-reveal><strong>{{ .title }}</strong><span>{{ .text }}</span></li>
+        {{- end }}
+    </ol>
+</section>
+{{- end }}
+
+{{- with $p.contact }}
+<section class="pf-contact" data-reveal>
+    <div class="pf-contact-inner">
+        <h2>{{ .title }}</h2>
+        {{- with .text }}<p>{{ . }}</p>{{ end }}
+        <div class="pf-actions">
+            {{- with .email }}<a class="pf-btn pf-btn-primary" href="mailto:{{ . }}">Gửi email</a>{{ end }}
+            {{- with .fanpage }}<a class="pf-btn" href="{{ . }}" target="_blank" rel="noopener">Nhắn Fanpage</a>{{ end }}
+        </div>
+        {{- with .email }}<p class="pf-contact-mail">{{ . }}</p>{{ end }}
+    </div>
+</section>
+{{- end }}
+
+<div class="pf-posts-intro">
+    <p class="pf-kicker" data-reveal>Blog</p>
+    <h2 class="pf-h2" data-reveal>Bài viết mới nhất</h2>
+    <p class="pf-lead" data-reveal>Cách mình tìm hiểu và giải các bài toán AI, viết lại cho dễ hiểu.</p>
+</div>
+
+</div>
+
+{{- $js := resources.Get "js/portfolio.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

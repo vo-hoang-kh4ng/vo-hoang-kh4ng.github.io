@@ -1,29 +1,73 @@
 {{- with site.Params.profile }}
+{{- $postCount := len (where site.RegularPages "Section" "posts") }}
 <aside class="profile-sidebar" id="profile-sidebar">
+    <div class="ps-glow" aria-hidden="true"></div>
     <div class="profile-sidebar-inner">
-        {{- with .name }}<div class="profile-name">{{ . }}</div>{{- end }}
-        {{- with .title }}<div class="profile-title">{{ . }}</div>{{- end }}
-        {{- with .affiliation }}<div class="profile-affiliation">{{ . }}</div>{{- end }}
-        {{- with .location }}
-        <div class="profile-location">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-            </svg>
-            <span>{{ . }}</span>
+
+        <div class="ps-id">
+            <a class="ps-avatar" href="{{ "" | relURL }}" aria-label="Trang chủ">
+                <span class="ps-avatar-ring" aria-hidden="true"></span>
+                {{- with .avatar }}
+                <img src="{{ . | relURL }}" alt="{{ $.name }}" width="84" height="84" loading="eager">
+                {{- else }}
+                <span class="ps-avatar-initials">{{ .initials | default "HK" }}</span>
+                {{- end }}
+                {{- if .availability }}<span class="ps-online" title="Đang nhận dự án"></span>{{ end }}
+            </a>
+
+            <div class="ps-id-text">
+                {{- with .name }}<div class="profile-name">{{ . }}</div>{{- end }}
+                {{- with .title }}<div class="profile-title">{{ . }}</div>{{- end }}
+                {{- with .location }}
+                <div class="profile-location">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>{{ . }}</span>
+                </div>
+                {{- end }}
+            </div>
         </div>
-        {{- end }}
+
+        {{- with .tagline }}<p class="ps-tagline">{{ . }}</p>{{ end }}
+
         {{- with .availability }}
         <a class="profile-availability" href="{{ "lam-viec-cung-minh/" | relURL }}">
-            <span class="profile-availability-dot"></span>
-            <span>{{ . }}</span>
+            <span class="profile-availability-dot" aria-hidden="true"></span>
+            <span class="ps-avail-text">
+                <strong>{{ . }}</strong>
+                <small>Xem cách hợp tác</small>
+            </span>
+            <svg class="ps-avail-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         {{- end }}
+
+        {{- with .skills }}
+        <ul class="ps-skills" aria-label="Chuyên môn">
+            {{- range . }}<li>{{ . }}</li>{{ end }}
+        </ul>
+        {{- end }}
+
+        <div class="ps-stats">
+            <a href="{{ "posts/" | relURL }}"><strong>{{ $postCount }}</strong><span>bài viết</span></a>
+            {{- range .stats }}
+            <div><strong>{{ .value }}</strong><span>{{ .label }}</span></div>
+            {{- end }}
+        </div>
+
+        {{- with .email }}
+        <a class="ps-cta" href="mailto:{{ . }}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            <span>Liên hệ với mình</span>
+        </a>
+        {{- end }}
+
         {{- with .links }}
         <div class="profile-links">
             {{- range . }}
-            <a href="{{ .url | safeURL }}" target="_blank" rel="noopener noreferrer me" title="{{ (.title | default .name) | title }}">
+            <a href="{{ .url | safeURL }}" target="_blank" rel="noopener noreferrer me" title="{{ (.title | default .name) | title }}" aria-label="{{ (.title | default .name) | title }}">
                 {{- partial "svg.html" . }}
             </a>
             {{- end }}

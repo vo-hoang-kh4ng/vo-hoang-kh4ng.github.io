@@ -1,0 +1,41 @@
+# Lịch 12 tháng các môn mình hỗ trợ, theo từng trường.
+# Điền vào `courses` của mỗi tháng. Tháng nào để trống sẽ hiện "Chưa có lịch".
+# Mỗi môn:  - mon: "Tên môn"     (bắt buộc)
+#             truong: "Tên trường" (bắt buộc, nên viết tắt cho gọn: HCMUS, UIT, BK...)
+#             he: "Thạc sĩ"        (tuỳ chọn: Đại học / Thạc sĩ / ...)
+#             ghi_chu: "..."       (tuỳ chọn: giai đoạn đồ án, thi cuối kỳ...)
+# Tháng hiện tại sẽ được tự động làm nổi bật trên trang.
+
+title: "Lịch môn học mình đồng hành trong năm"
+subtitle: "Các môn và giai đoạn mình thường hỗ trợ theo học kỳ của từng trường. Không thấy môn của bạn? Cứ nhắn hỏi."
+
+months:
+  - month: 1
+    courses: []
+  - month: 2
+    courses: []
+  - month: 3
+    courses: []
+    # ví dụ:
+    # - mon: "Machine Learning"
+    #   truong: "HCMUS"
+    #   he: "Thạc sĩ"
+    #   ghi_chu: "Đồ án giữa kỳ"
+  - month: 4
+    courses: []
+  - month: 5
+    courses: []
+  - month: 6
+    courses: []
+  - month: 7
+    courses: []
+  - month: 8
+    courses: []
+  - month: 9
+    courses: []
+  - month: 10
+    courses: []
+  - month: 11
+    courses: []
+  - month: 12
+    courses: []

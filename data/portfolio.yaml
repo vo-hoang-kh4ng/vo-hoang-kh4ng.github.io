@@ -1,0 +1,126 @@
+# Nội dung trang chủ portfolio. Sửa file này, không cần đụng vào layout.
+# Mục nào để trống (hoặc xoá) thì section đó tự ẩn.
+
+hero:
+  eyebrow: "Đang nhận dự án · TP. Hồ Chí Minh"
+  title: "Biến bài toán AI & Data thành kết quả chạy được."
+  # Dòng chữ đổi luân phiên sau "Đồng hành cùng"
+  rotate_prefix: "Đồng hành cùng"
+  rotate:
+    - "doanh nghiệp muốn dùng LLM"
+    - "sinh viên học Machine Learning"
+    - "học viên đang làm luận văn"
+  subtitle: "Mình là Hoang-Khang Vo, MSc in Data Science. Mình làm từ khâu hiểu bài toán, chuẩn bị dữ liệu đến khi hệ thống chạy được, và giải thích rõ để bạn tự nắm được những gì đã làm."
+  # Khung chat minh hoạ ở hero: các tình huống thường gặp, chạy lần lượt.
+  chat_title: "Tình huống thường gặp"
+  chat:
+    - ask: "Bên mình có 300 file quy trình PDF, nhân viên tìm hoài không ra."
+      answer: "Mình sẽ dựng chatbot hỏi đáp trên chính bộ tài liệu đó, trả lời kèm trích dẫn trang, và đo độ chính xác bằng bộ câu hỏi thật trước khi đưa vào dùng."
+    - ask: "Em làm luận văn phân loại văn bản mà accuracy cao bất thường…"
+      answer: "Kiểm tra rò rỉ dữ liệu trước: tách train/test theo nguồn, loại bản trùng. Mình review pipeline cùng em và giải thích từng bước để em tự bảo vệ được."
+    - ask: "Có nên fine-tune model riêng không, hay dùng API là đủ?"
+      answer: "Tuỳ dữ liệu và chi phí. Mình thử nhanh cả hai trên mẫu thật của bạn rồi so số liệu, để bạn quyết định dựa trên kết quả chứ không dựa trên cảm tính."
+  primary:
+    label: "Trao đổi bài toán"
+    url: "/lam-viec-cung-minh/"
+  secondary:
+    label: "Xem cách mình làm việc"
+    url: "#quy-trinh"
+
+# Những điều có thật, kiểm chứng được. Đừng đưa con số chưa chắc chắn.
+# "auto: posts" sẽ tự đếm số bài viết trên blog.
+facts:
+  - value: "MSc"
+    label: "Data Science"
+  - value: "auto: posts"
+    label: "bài viết kỹ thuật trên blog"
+  - value: "2 nhóm"
+    label: "doanh nghiệp và người học"
+  # - value: "24h"
+  #   label: "phản hồi email"
+
+services:
+  - audience: "Doanh nghiệp & cá nhân"
+    icon: "briefcase"
+    items:
+      - title: "Ứng dụng LLM"
+        text: "Chatbot hỏi đáp trên tài liệu nội bộ (RAG), trích xuất thông tin từ văn bản, đánh giá chất lượng câu trả lời."
+      - title: "Fine-tune & triển khai model"
+        text: "Chuẩn bị dữ liệu, fine-tune (SFT, LoRA, QLoRA), đưa model vào chạy cho nhiều người dùng."
+      - title: "Phân tích dữ liệu & ML"
+        text: "Làm sạch, phân tích dữ liệu, dashboard, mô hình dự đoán và phân loại."
+      - title: "Tư vấn hướng đi"
+        text: "Xem bài toán có thật sự cần AI không, trước khi bạn bỏ nhiều thời gian và chi phí."
+    cta:
+      label: "Gửi bài toán của bạn"
+      url: "/lam-viec-cung-minh/"
+  - audience: "Sinh viên & học viên thạc sĩ"
+    icon: "cap"
+    items:
+      - title: "Kèm môn học"
+        text: "Giảng lại phần lý thuyết khó, hướng dẫn cách làm bài tập lớn và đồ án môn Machine Learning, Deep Learning, Data Mining…"
+      - title: "Định hướng luận văn"
+        text: "Chọn đề tài vừa sức, tìm và đọc paper liên quan, thiết kế thí nghiệm và cách đánh giá."
+      - title: "Review code & thực nghiệm"
+        text: "Rà lại pipeline, phát hiện lỗi rò rỉ dữ liệu, sai metric; góp ý để kết quả đáng tin hơn."
+      - title: "Chuẩn bị bảo vệ"
+        text: "Tập trình bày, đặt trước các câu hỏi hội đồng hay hỏi để bạn trả lời được bằng hiểu biết của mình."
+    note: "Mình hướng dẫn và giải thích để bạn tự làm và tự bảo vệ được. Mình không làm bài thay."
+    cta:
+      label: "Hỏi về môn / đề tài"
+      url: "/lam-viec-cung-minh/"
+
+# Dự án tiêu biểu. Bỏ comment và điền khi có. Section tự ẩn nếu danh sách rỗng.
+projects: []
+#  - title: "Chatbot tra cứu quy trình nội bộ"
+#    client: "Công ty logistics (ẩn danh)"
+#    problem: "Nhân viên mất nhiều thời gian tìm quy trình trong hàng trăm file PDF."
+#    result: "Giảm thời gian tra cứu từ ~15 phút xuống dưới 1 phút."
+#    tags: ["RAG", "LLM"]
+#    url: ""
+
+# Nhận xét của khách hàng / học viên. Chỉ đưa lời thật, giữ nguyên ý, viết tắt tên.
+testimonials_source:
+  text: "Trích từ bình luận công khai trên Facebook của mình."
+  url: ""   # dán link bài viết Facebook vào đây để người xem tự kiểm chứng
+
+# Ảnh chụp bình luận gốc (đã làm mờ tên và ảnh đại diện). Đặt file trong static/images/feedback/
+testimonial_images:
+  - src: "images/feedback/fb-1.webp"
+    alt: "Ảnh chụp bình luận Facebook: Legit ahh, uy tín ạ, legit lắm anh nhiệt tình làm lẹ nữa, uy tín số 1 lòng tui"
+    width: 640
+    height: 450
+  - src: "images/feedback/fb-2.webp"
+    alt: "Ảnh chụp bình luận Facebook: Legit ạ, Uy tín nha, Ảnh dễ thương sp nhanh có tâm, Uy tín chuyển khoản trước yên tâm"
+    width: 640
+    height: 512
+
+testimonials:
+  - quote: "Rất uy tín và có tâm ạ."
+    name: "Hoàng Lan N."
+  - quote: "Legit lắm, anh nhiệt tình làm lẹ nữa."
+    name: "Phạm Nguyễn Anh N."
+  - quote: "Hỗ trợ hết mình, tuyệt vời."
+    name: "Huyền D."
+  - quote: "Ảnh dễ thương, sp nhanh, có tâm."
+    name: "Thanh T."
+  - quote: "Uy tín. Chuyển khoản trước yên tâm, không lo block."
+    name: "Hoàng Đ."
+  - quote: "Uy tín số 1 lòng tui."
+    name: "Nguyễn Thị Thu H."
+
+process:
+  - title: "Trao đổi bài toán"
+    text: "Bạn mô tả vấn đề và mục tiêu, mình nói thẳng là mình có phù hợp để giúp hay không."
+  - title: "Chốt phạm vi bằng văn bản"
+    text: "Đầu ra, thời gian, chi phí được thống nhất trước khi bắt đầu."
+  - title: "Làm theo mốc nhỏ"
+    text: "Có bản demo giữa chừng để bạn góp ý sớm, tránh làm xong mới thấy lệch hướng."
+  - title: "Bàn giao & giải thích"
+    text: "Mã nguồn, tài liệu, và buổi giải thích để bạn hiểu hệ thống hoạt động thế nào."
+
+contact:
+  title: "Bạn đang có bài toán, hoặc một môn học khiến bạn bí?"
+  text: "Gửi vài dòng mô tả: vấn đề là gì, dữ liệu/đề cương hiện có, thời hạn. Mình sẽ phản hồi xem mình giúp được gì."
+  email: "vohoangkh4ng@gmail.com"
+  fanpage: "https://www.facebook.com/profile.php?id=100075815059691"
