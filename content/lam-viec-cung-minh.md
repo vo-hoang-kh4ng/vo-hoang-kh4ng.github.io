@@ -26,10 +26,8 @@ Blog này là nơi mình viết lại cách mình tìm hiểu và làm việc v�
 
 ## Liên hệ
 
-Gửi email tới [vohoangkh4ng@gmail.com](mailto:vohoangkh4ng@gmail.com) và cho mình biết:
+Nhắn cho mình qua [Facebook](https://www.facebook.com/senhomaingayhomnay/) và cho mình biết:
 
 - Bài toán bạn đang muốn giải quyết là gì.
 - Dữ liệu hoặc hệ thống hiện có (nếu có).
 - Thời gian mong muốn và ngân sách dự kiến.
-
-Bạn cũng có thể nhắn qua [Fanpage](https://www.facebook.com/profile.php?id=100075815059691).

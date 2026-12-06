@@ -61,13 +61,9 @@ pygmentsUseClasses = true
     initials = 'HK'
     # avatar = 'images/avatar.jpg'   # bỏ comment khi có ảnh chân dung (đặt file vào static/images/)
     tagline = 'Đưa AI vào việc thật cho doanh nghiệp. Kèm sinh viên, học viên hoàn thành môn học và luận văn.'
-    email = 'vohoangkh4ng@gmail.com'
+    contact_url = 'https://www.facebook.com/senhomaingayhomnay/'
     skills = ['LLM', 'RAG', 'Fine-tuning', 'Machine Learning', 'Data Analysis']
     # stats = [{ value = '20+', label = 'khách hàng' }]   # chỉ điền số thật
-
-    [[params.profile.links]]
-      name = 'email'
-      url = 'mailto:vohoangkh4ng@gmail.com'
 
     [[params.profile.links]]
       name = 'facebook'
@@ -77,7 +73,7 @@ pygmentsUseClasses = true
     [[params.profile.links]]
       name = 'facebook'
       title = 'fanpage'
-      url = 'https://www.facebook.com/profile.php?id=100075815059691'
+      url = 'https://www.facebook.com/senhomaingayhomnay/'
 
     [[params.profile.links]]
       name = 'github'
@@ -121,6 +117,11 @@ pygmentsUseClasses = true
     name = 'Tags'
     url = '/tags/'
     weight = 40
+  [[menu.main]]
+    identifier = 'giai-tich-1'
+    name = 'Giải tích 1'
+    url = '/giai-tich-1/'
+    weight = 44
   [[menu.main]]
     identifier = 'lam-viec-cung-minh'
     name = 'Hợp tác'

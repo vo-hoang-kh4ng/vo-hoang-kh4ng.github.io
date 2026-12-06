@@ -1,0 +1,128 @@
+# Nội dung trang /giai-tich-1/. Sửa file này, không cần đụng layout.
+# Công thức toán viết trong $...$ (KaTeX). Trong YAML nên dùng nháy đơn '...' hoặc khối | để giữ dấu \.
+# Mục nào để trống thì phần đó tự ẩn hoặc hiện "Nhắn để hỏi".
+
+hero:
+  eyebrow: "HCMUS · Khoa Toán – Tin học"
+  title: "Ôn Giải tích 1A / Vi tích phân 1"
+  subtitle: "Học thực chiến, không lý thuyết dài dòng. Mỗi định lý đi kèm đúng dạng bài hay ra thi, và chữa các đề năm trước chưa ai public lời giải."
+  formula: '\forall \varepsilon > 0,\ \exists \delta > 0:\ 0 < |x - a| < \delta \Rightarrow |f(x) - L| < \varepsilon'
+
+# Thông tin nhanh hiện ngay dưới tiêu đề
+quick:
+  - icon: "calendar"
+    label: "Chủ nhật 14:00 & Thứ tư 20:00"
+  - icon: "clock"
+    label: "5 buổi · 2 tiếng mỗi buổi"
+  - icon: "video"
+    label: "Có record cho ai bận"
+  - icon: "file"
+    label: "Slide + lời giải PDF"
+
+method:
+  - icon: "target"
+    title: "Thực chiến, đi thẳng vào dạng bài"
+    text: "Lý thuyết chỉ giữ phần cần để làm bài. Mỗi khái niệm có ngay ví dụ, rồi tới bài tập đúng kiểu đề thi."
+  - icon: "exam"
+    title: "Chữa đề các năm trước"
+    text: "Giải chi tiết đề giữa kỳ, cuối kỳ những năm trước. Có những đề trước giờ chưa ai public lời giải."
+  - icon: "pen"
+    title: "Trình bày đúng cách chấm"
+    text: "Chỉ ra chỗ hay bị trừ điểm: thiếu điều kiện, lập luận ε–δ lủng củng, kết luận không khớp đề hỏi."
+  - icon: "video"
+    title: "Bận vẫn theo kịp"
+    text: "Mỗi buổi đều có record. Lỡ buổi nào thì xem lại, vẫn hỏi bài được như người học trực tiếp."
+
+schedule:
+  slots:
+    - day: "Chủ nhật"
+      weekday: 0       # 0 = Chủ nhật, 3 = Thứ tư (dùng để đánh dấu buổi gần nhất)
+      start: "14:00"
+      end: "16:00"
+    - day: "Thứ tư"
+      weekday: 3
+      start: "20:00"
+      end: "22:00"
+  # Hình thức học: điền "Online qua Google Meet", "Offline tại ...", ...
+  format: "Online qua Zoom"
+  # Ngày khai giảng dạng YYYY-MM-DD. Có ngày thì trang hiện đếm ngược tới buổi gần nhất.
+  start_date: "2026-12-06"
+
+# Lộ trình 5 buổi (10 tiếng).
+syllabus_title: "5 buổi, 10 tiếng"
+syllabus_lead: "Thiết kế cho cả bạn mất gốc: đi từ phần dễ lấy điểm nhất tới tổng duyệt đề thật."
+syllabus:
+  - title: "Logic mệnh đề, Tập hợp & Kỹ thuật Sup – Inf"
+    points: "Dễ lấy điểm nhất bằng quy tắc biến đổi và mẫu trình bày chuẩn."
+    source: "Chương 1, Chương 3 & Đề thi"
+  - title: "Ánh xạ & Chuỗi số thực"
+    points: "Học các phép kiểm tra cơ học: đơn ánh, toàn ánh, song ánh, các tiêu chuẩn hội tụ của chuỗi."
+    source: "Chương 2, Chương 4 (mục 4.6–4.8) & Đề thi"
+  - title: 'Dãy số thực: Giới hạn $\varepsilon - N$, Dãy con & Điểm tụ'
+    points: "Gỡ rối phần trừu tượng nhất bằng hình ảnh và phản ví dụ."
+    source: "Chương 4 (mục 4.1–4.5) & Đề thi"
+  - title: "Hàm liên tục, Liên tục đều & Khả vi (theo đề thi)"
+    points: "Bám trực tiếp các câu Đúng/Sai và những phản ví dụ kinh điển hay ra thi."
+    source: "Đề thi cuối kỳ 2008–2024"
+  - title: "Tổng duyệt đề thi cuối kỳ (Full Test & Bẫy phản ví dụ)"
+    points: "Bấm giờ giải trọn đề thật, rà soát kỹ năng đọc đề (thi được mang tài liệu)."
+    source: "Đề thi 2018–2024"
+
+# Slide mẫu (ảnh trong static/images/giai-tich-1/)
+slides:
+  - src: "images/giai-tich-1/slide-1.webp"
+    alt: "Slide bìa: Ôn tập Giải tích 1A, buổi 1, Logic mệnh đề và cận trên, cận dưới"
+    width: 716
+    height: 400
+  - src: "images/giai-tich-1/slide-2.webp"
+    alt: "Slide mục tiêu buổi học 1: logic mệnh đề, phương pháp chứng minh, cận trên và cận dưới"
+    width: 716
+    height: 410
+
+# Một bài chữa mẫu để người xem thấy cách trình bày
+sample:
+  title: "Bài mẫu buổi 1"
+  problem: 'Cho $A = \left\{ \dfrac{n}{n+1} : n \in \mathbb{N}^* \right\}$. Tìm $\sup A$ và $\inf A$. Hai giá trị này có thuộc $A$ không?'
+  steps:
+    - title: "Dự đoán"
+      text: 'Thử $n = 1, 2, 3, \dots$ ta được $\tfrac12, \tfrac23, \tfrac34, \dots$: dãy tăng và tiến về $1$. Dự đoán $\inf A = \tfrac12$, $\sup A = 1$.'
+    - title: "inf A = 1/2, và đây là min"
+      text: 'Với mọi $n \ge 1$: $\dfrac{n}{n+1} - \dfrac12 = \dfrac{n-1}{2(n+1)} \ge 0$, nên $\tfrac12$ là cận dưới. Lại có $\tfrac12 \in A$ (ứng với $n=1$), nên $\inf A = \min A = \tfrac12$.'
+    - title: "1 là cận trên"
+      text: 'Với mọi $n$: $\dfrac{n}{n+1} = 1 - \dfrac{1}{n+1} < 1$.'
+    - title: "1 là cận trên nhỏ nhất (đặc trưng ε)"
+      text: 'Cho $\varepsilon > 0$ bất kỳ. Cần tìm $n$ sao cho $\dfrac{n}{n+1} > 1 - \varepsilon \iff \dfrac{1}{n+1} < \varepsilon \iff n > \dfrac1\varepsilon - 1$. Theo tính chất Archimede luôn có $n \in \mathbb{N}^*$ như vậy. Do đó $\sup A = 1$.'
+    - title: "Kết luận"
+      text: '$\inf A = \tfrac12 \in A$. $\sup A = 1 \notin A$ vì $\dfrac{n}{n+1} < 1$ với mọi $n$, nên $A$ không có phần tử lớn nhất.'
+  pitfall: 'Lỗi hay gặp: chỉ chứng minh $1$ là cận trên rồi kết luận $\sup A = 1$. Thiếu bước đặc trưng $\varepsilon$ là bị trừ gần hết điểm câu đó.'
+
+# Học phí. Để trống "price" thì trang hiện "Nhắn để nhận học phí".
+pricing:
+  price: ""          # ví dụ: "1.200.000đ"
+  unit: ""           # ví dụ: "trọn khoá (16 buổi)"
+  includes:
+    - "Toàn bộ buổi học live, mỗi buổi 2 tiếng"
+    - "Record từng buổi để xem lại"
+    - "Slide và lời giải đề dạng PDF"
+    - "Nhóm hỏi bài giữa các buổi"
+  note: "Nhắn Facebook để nhận học phí và giữ chỗ."
+
+faq:
+  - q: "Lớp học online hay offline?"
+    a: "Online qua Zoom, học ở đâu cũng được. Buổi nào bận thì xem record."
+  - q: "Mình lỡ buổi thì sao?"
+    a: "Mỗi buổi đều có record, bạn xem lại lúc nào tiện. Chỗ nào chưa hiểu cứ hỏi trong nhóm."
+  - q: "Lớp có dạy lý thuyết từ đầu không?"
+    a: "Có nhắc lại phần lý thuyết cần dùng, nhưng ngắn gọn. Thời gian chủ yếu dành cho làm bài và chữa đề."
+  - q: "Mình học lớp khác, trường khác có theo được không?"
+    a: "Nội dung bám theo Giải tích 1A / Vi tích phân 1 của Khoa Toán – Tin HCMUS. Học phần tương đương ở trường khác vẫn theo được phần lớn, nhắn mình để xem đề cương có khớp không."
+  - q: "Lời giải đề có được gửi lại không?"
+    a: "Có, lời giải các đề đã chữa được gửi dạng PDF sau mỗi buổi."
+
+contact:
+  title: "Giữ chỗ cho học kỳ này"
+  text: "Nhắn mình: bạn học lớp nào, đang vướng phần nào, và có học được hai khung giờ trên không."
+  fanpage: "https://www.facebook.com/senhomaingayhomnay/"
+  zalo: ""           # link Zalo/nhóm nếu có
+
+disclaimer: "Đây là lớp ôn tập độc lập do cá nhân mình tổ chức, không phải lớp chính thức của Trường Đại học Khoa học Tự nhiên."
