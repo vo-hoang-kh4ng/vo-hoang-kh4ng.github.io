@@ -23,7 +23,7 @@
         {{- with .formula }}<div class="gt-formula" aria-hidden="true">${{ . }}$</div>{{ end }}
         <div class="pf-actions">
             <a class="pf-btn gt-btn-light" href="#dang-ky">Giữ chỗ ngay</a>
-            <a class="pf-btn gt-btn-ghost" href="#bai-mau">Xem bài chữa mẫu</a>
+            <a class="pf-btn gt-btn-ghost" href="#tai-lieu">Tải slide buổi 1 miễn phí</a>
         </div>
     </div>
     <div class="gt-hero-foot" aria-hidden="true">
@@ -117,18 +117,52 @@
 </section>
 {{- end }}
 
-{{- /* ---------- Slide mẫu ---------- */}}
-{{- with $d.slides }}
-<section class="pf-section" id="slide-mau">
-    <p class="pf-kicker" data-reveal>Slide mẫu</p>
-    <h2 class="pf-h2" data-reveal>Slide buổi 1</h2>
+{{- /* ---------- Tài liệu miễn phí ---------- */}}
+{{- with $d.material }}
+<section class="pf-section" id="tai-lieu">
+    <p class="pf-kicker" data-reveal>Tài liệu miễn phí</p>
+    <h2 class="pf-h2" data-reveal>{{ .title }}</h2>
+    {{- with .lead }}<p class="pf-lead" data-reveal>{{ . }}</p>{{ end }}
+
+    {{- with .previews }}
     <div class="gt-slides" data-reveal-group>
         {{- range . }}
-        <a class="gt-slide" href="{{ .src | relURL }}" target="_blank" rel="noopener" data-reveal>
-            <img src="{{ .src | relURL }}" alt="{{ .alt }}" width="{{ .width }}" height="{{ .height }}" loading="lazy" decoding="async">
-        </a>
+        <figure class="gt-slide" data-reveal>
+            <img src="{{ .src | relURL }}" alt="{{ .alt }}" width="945" height="532" loading="lazy" decoding="async">
+            {{- with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+        </figure>
         {{- end }}
     </div>
+    {{- end }}
+
+    {{- range .files }}
+    <div class="gt-download" data-reveal>
+        <div class="gt-download-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 12v6M9 15l3 3 3-3"/></svg>
+        </div>
+        <div class="gt-download-body">
+            <h3>{{ .name }}</h3>
+            {{- with .meta }}<span class="gt-download-meta">{{ . }}</span>{{ end }}
+            {{- with .highlights }}
+            <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+            {{- end }}
+        </div>
+        <div class="gt-download-actions">
+            <a class="pf-btn pf-btn-primary" href="{{ .url | relURL }}" download data-goatcounter-click="download-{{ path.BaseName .url }}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                Tải PDF
+            </a>
+            <a class="pf-btn" href="{{ .url | relURL }}" target="_blank" rel="noopener" data-goatcounter-click="view-{{ path.BaseName .url }}">Xem online</a>
+        </div>
+    </div>
+    {{- end }}
+
+    {{- with .locked }}
+    <p class="gt-locked" data-reveal>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>{{ . }} <a href="#dang-ky">Giữ chỗ để nhận</a></span>
+    </p>
+    {{- end }}
 </section>
 {{- end }}
 

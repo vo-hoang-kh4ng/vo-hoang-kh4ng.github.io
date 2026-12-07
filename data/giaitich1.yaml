@@ -68,16 +68,33 @@ syllabus:
     points: "Bấm giờ giải trọn đề thật, rà soát kỹ năng đọc đề (thi được mang tài liệu)."
     source: "Đề thi 2018–2024"
 
-# Slide mẫu (ảnh trong static/images/giai-tich-1/)
-slides:
-  - src: "images/giai-tich-1/slide-1.webp"
-    alt: "Slide bìa: Ôn tập Giải tích 1A, buổi 1, Logic mệnh đề và cận trên, cận dưới"
-    width: 716
-    height: 400
-  - src: "images/giai-tich-1/slide-2.webp"
-    alt: "Slide mục tiêu buổi học 1: logic mệnh đề, phương pháp chứng minh, cận trên và cận dưới"
-    width: 716
-    height: 410
+# Tài liệu miễn phí: PDF đặt trong static/tai-lieu/, ảnh xem trước trong static/images/giai-tich-1/preview/
+# Thêm buổi mới: copy một mục trong "files".
+material:
+  title: "Tải miễn phí slide buổi 1"
+  lead: "Trọn bộ slide buổi 1: lý thuyết rút gọn, ví dụ và lời giải chi tiết các đề 2008–2026. Tải về đọc thử trước khi quyết định học."
+  files:
+    - name: "Buổi 1 · Logic, Tập hợp & Sup – Inf"
+      url: "tai-lieu/giai-tich-1a-buoi-1.pdf"
+      meta: "71 trang · PDF · 0,6 MB"
+      highlights:
+        - "Logic, lượng từ, phủ định, phản chứng"
+        - "Tiên đề đầy đủ, Archimede, đặc trưng ε của sup – inf"
+        - "Lời giải đề 2008–2009, 2010–2011, 2019–2020, 2023–2024, 2025–2026"
+  previews:
+    - src: "images/giai-tich-1/preview/p1.webp"
+      caption: "Trang bìa"
+      alt: "Trang bìa slide Ôn tập Giải tích 1A buổi 1"
+    - src: "images/giai-tich-1/preview/p37.webp"
+      caption: "Lý thuyết rút gọn: đặc trưng ε của supremum"
+      alt: "Slide đặc trưng epsilon của supremum"
+    - src: "images/giai-tich-1/preview/p16.webp"
+      caption: "Phủ định mệnh đề chứa lượng từ"
+      alt: "Slide phủ định mệnh đề chứa lượng từ"
+    - src: "images/giai-tich-1/preview/p60.webp"
+      caption: "Chữa đề 2023–2024: đề, lời giải, bài học"
+      alt: "Slide đề và lời giải đề thi 2023–2024"
+  locked: "Slide và lời giải buổi 2 – 5 chỉ gửi cho học viên trong lớp."
 
 # Một bài chữa mẫu để người xem thấy cách trình bày
 sample:
