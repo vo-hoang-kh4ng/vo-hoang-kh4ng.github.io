@@ -548,6 +548,80 @@ figure.gt-slide {
     color: var(--gt-mid);
 }
 
+/* ---------- Mời cà phê ---------- */
+.gt-coffee {
+    display: grid;
+    gap: 24px;
+    align-items: center;
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--entry);
+    box-shadow: var(--pf-shadow);
+}
+
+.gt-coffee-text > p:not(.pf-kicker) {
+    margin: 10px 0 0;
+    line-height: 1.7;
+    color: var(--secondary);
+}
+
+.gt-coffee dl {
+    margin: 16px 0 0;
+    font-size: 14.5px;
+}
+
+.gt-coffee dl div {
+    display: flex;
+    gap: 12px;
+    padding: 4px 0;
+}
+
+.gt-coffee dt {
+    min-width: 110px;
+    color: var(--secondary);
+}
+
+.gt-coffee dd {
+    margin: 0;
+    font-weight: 600;
+    user-select: all;
+}
+
+.gt-coffee-qr {
+    margin: 0 auto;
+    width: min(240px, 100%);
+    text-align: center;
+}
+
+/* Nền trắng cố định để QR quét được cả ở dark mode */
+.gt-coffee-qr img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 10px;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.gt-coffee-qr figcaption {
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--secondary);
+}
+
+.gt-coffee-qr a {
+    text-decoration: underline;
+}
+
+@media (min-width: 760px) {
+    .gt-coffee {
+        grid-template-columns: 1fr 240px;
+    }
+}
+
 /* ---------- Bài chữa mẫu ---------- */
 .gt-sample {
     border: 1px solid var(--border);

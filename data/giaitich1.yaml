@@ -71,8 +71,8 @@ syllabus:
 # Tài liệu miễn phí: PDF đặt trong static/tai-lieu/, ảnh xem trước trong static/images/giai-tich-1/preview/
 # Thêm buổi mới: copy một mục trong "files".
 material:
-  title: "Tải miễn phí slide buổi 1"
-  lead: "Trọn bộ slide buổi 1: lý thuyết rút gọn, ví dụ và lời giải chi tiết các đề 2008–2026. Tải về đọc thử trước khi quyết định học."
+  title: "Tải miễn phí slide buổi 1 và buổi 2"
+  lead: "Lý thuyết rút gọn, ví dụ và lời giải chi tiết đề thi các năm. Tải về đọc thử trước khi quyết định học."
   files:
     - name: "Buổi 1 · Logic, Tập hợp & Sup – Inf"
       url: "tai-lieu/giai-tich-1a-buoi-1.pdf"
@@ -81,20 +81,37 @@ material:
         - "Logic, lượng từ, phủ định, phản chứng"
         - "Tiên đề đầy đủ, Archimede, đặc trưng ε của sup – inf"
         - "Lời giải đề 2008–2009, 2010–2011, 2019–2020, 2023–2024, 2025–2026"
+    - name: "Buổi 2 · Dãy số, Giới hạn hàm số & Liên tục đều"
+      url: "tai-lieu/giai-tich-1a-buoi-2.pdf"
+      meta: "58 trang · PDF · 0,6 MB"
+      highlights:
+        - "Giới hạn ε–N, dãy Cauchy, dãy con, Bolzano–Weierstrass, lim sup – lim inf"
+        - "Giới hạn ε–δ, tiêu chuẩn Heine, liên tục đều"
+        - "Lời giải đề 2025–2026: Đề A (Bài 3, 4), Đề B (Bài 2, 3, 4)"
   previews:
-    - src: "images/giai-tich-1/preview/p1.webp"
-      caption: "Trang bìa"
-      alt: "Trang bìa slide Ôn tập Giải tích 1A buổi 1"
     - src: "images/giai-tich-1/preview/p37.webp"
-      caption: "Lý thuyết rút gọn: đặc trưng ε của supremum"
+      caption: "Buổi 1: đặc trưng ε của supremum"
       alt: "Slide đặc trưng epsilon của supremum"
-    - src: "images/giai-tich-1/preview/p16.webp"
-      caption: "Phủ định mệnh đề chứa lượng từ"
-      alt: "Slide phủ định mệnh đề chứa lượng từ"
     - src: "images/giai-tich-1/preview/p60.webp"
-      caption: "Chữa đề 2023–2024: đề, lời giải, bài học"
+      caption: "Buổi 1: chữa đề 2023–2024"
       alt: "Slide đề và lời giải đề thi 2023–2024"
-  locked: "Slide và lời giải buổi 2 – 5 chỉ gửi cho học viên trong lớp."
+    - src: "images/giai-tich-1/preview/b2-p38.webp"
+      caption: "Buổi 2: hình minh họa định nghĩa ε–δ"
+      alt: "Slide minh họa hình học định nghĩa giới hạn epsilon delta"
+    - src: "images/giai-tich-1/preview/b2-p48.webp"
+      caption: "Buổi 2: chữa đề 2025–2026"
+      alt: "Slide đề và lời giải đề thi 2025–2026, Đề A, Bài 4"
+  locked: "Slide và lời giải buổi 3 – 5 chỉ gửi cho học viên trong lớp."
+
+# Mục "Mời mình ly cà phê". Đặt ảnh QR vào static/ đúng đường dẫn "qr" bên dưới.
+# Chưa có file ảnh thì cả mục tự ẩn.
+coffee:
+  title: "Mời mình ly cà phê"
+  text: "Slide và lời giải ở trên miễn phí. Nếu tài liệu giúp được bạn, bạn có thể mời mình một ly cà phê để mình có sức soạn tiếp. Không bắt buộc, cảm ơn bạn đã đọc."
+  qr: "images/qr-coffee.png"
+  bank: ""           # tên ngân hàng / ví, để trống thì ẩn
+  account: ""        # số tài khoản, để trống thì ẩn
+  holder: ""         # tên chủ tài khoản, để trống thì ẩn
 
 # Một bài chữa mẫu để người xem thấy cách trình bày
 sample:
