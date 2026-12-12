@@ -177,7 +177,7 @@
             <p>{{ .text }}</p>
             {{- if or .bank .account .holder }}
             <dl>
-                {{- with .bank }}<div><dt>Ngân hàng</dt><dd>{{ . }}</dd></div>{{ end }}
+                {{- with .bank }}<div><dt>Ví / Ngân hàng</dt><dd>{{ . }}</dd></div>{{ end }}
                 {{- with .account }}<div><dt>Số tài khoản</dt><dd>{{ . }}</dd></div>{{ end }}
                 {{- with .holder }}<div><dt>Chủ tài khoản</dt><dd>{{ . }}</dd></div>{{ end }}
             </dl>
@@ -185,7 +185,7 @@
         </div>
         <figure class="gt-coffee-qr">
             <img src="{{ .qr | relURL }}" alt="Mã QR chuyển khoản mời cà phê" loading="lazy" decoding="async">
-            <figcaption>Quét bằng app ngân hàng, hoặc <a href="{{ .qr | relURL }}" download>lưu ảnh QR</a></figcaption>
+            <figcaption>Quét bằng MoMo hoặc app ngân hàng, hoặc <a href="{{ .qr | relURL }}" download>lưu ảnh QR</a></figcaption>
         </figure>
     </div>
 </section>

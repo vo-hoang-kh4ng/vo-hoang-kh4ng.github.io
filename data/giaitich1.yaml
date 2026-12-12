@@ -109,9 +109,9 @@ coffee:
   title: "Mời mình ly cà phê"
   text: "Slide và lời giải ở trên miễn phí. Nếu tài liệu giúp được bạn, bạn có thể mời mình một ly cà phê để mình có sức soạn tiếp. Không bắt buộc, cảm ơn bạn đã đọc."
   qr: "images/qr-coffee.png"
-  bank: ""           # tên ngân hàng / ví, để trống thì ẩn
+  bank: "MoMo"           # tên ngân hàng / ví, để trống thì ẩn
   account: ""        # số tài khoản, để trống thì ẩn
-  holder: ""         # tên chủ tài khoản, để trống thì ẩn
+  holder: "VO HOANG KHANG"         # tên chủ tài khoản, để trống thì ẩn
 
 # Một bài chữa mẫu để người xem thấy cách trình bày
 sample:
